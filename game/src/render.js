@@ -536,12 +536,13 @@ function drawCover(ctx) {
 
 export function drawScan(ctx, s = shotState(2)) {
   drawMapScreen(ctx, s, { highlight: 'MIRROR', next: 'FLARE', shipDx: 56, shipDy: -14 });
-  // Scan rings around MIRROR + the answer banner.
+  // Scan rings around MIRROR + the answer banner. Four rings, wide
+  // enough to read as a found current, not a halo.
   const m = worldByName('MIRROR');
   ctx.save();
   ctx.strokeStyle = 'rgba(247,232,176,0.9)';
   ctx.lineWidth = 2;
-  for (const rr of [m.r + 14, m.r + 26, m.r + 40]) {
+  for (const rr of [m.r + 14, m.r + 28, m.r + 44, m.r + 64]) {
     ctx.beginPath();
     ctx.arc(m.x, m.y, rr, 0, Math.PI * 2);
     ctx.stroke();
@@ -683,6 +684,13 @@ export function drawArrival(ctx, s = shotState(4)) {
   text(ctx, 'LENS SHARD 3 at TWILIGHT · THE LENS IS WHOLE · LENS 3/3', 400, 134, 12, DIM);
   drawRouteTable(ctx, 918, 66, 326, s.lane ?? true);
   drawAlignment(ctx, 918, 398, 326, s.vanes ?? 3);
+  // The lens archive, bottom-left: all three shards named with where
+  // they were found — the arrival's proof that the relic is whole.
+  panel(ctx, 36, 430, 400, 108, 'THE LENS — WHOLE');
+  text(ctx, '✓ SHARD 1 — THE LAST LENS-CHART · CANDLE', 52, 470, 12, IVORY);
+  text(ctx, '✓ SHARD 2 — THE FOG LENS · MIST, 1,200M', 52, 489, 12, IVORY);
+  text(ctx, '✓ SHARD 3 — TWILIGHT', 52, 508, 12, IVORY);
+  text(ctx, 'LENS 3/3 — THE LENS IS WHOLE', 52, 528, 12, GOLD, 'left', true);
   // Arrival seal: clear floor above the bottom bar, not over CANDLE.
   text(ctx, 'PRESS R TO SAIL AGAIN', 640, 578, 12, GOLD, 'center', true);
   drawBottomBar(ctx, s);
