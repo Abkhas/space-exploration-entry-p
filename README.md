@@ -14,7 +14,10 @@ swallows light — closes the route.
 - **Fog dive** — at MIST, R dives 1,200m into the fog for lens shard 2.
   Visibility 38%. Hull pays for it.
 - **The choice** — FUEL 57: CANDLE or FLARE, not both. Or sail the
-  Darktide: 0 fuel, LIGHT −22, HULL −11, and the fog gains a day.
+  Darktide (G): 0 fuel, LIGHT −22, HULL −11, and the fog gains a day.
+- **The win path** — MIRROR scan (light-lane −5/leg) → MIST dive
+  (shard 2) → TWILIGHT (shard 3) → DAWN scoop (+10 FUEL, once) →
+  PRISM opens only with the whole lens.
 - **The board** — PRISM ALIGNMENT: three mirror vanes at MIRROR.
   All three turned pays a new escort contract. The Darktide closes
   in 04:12. Relight due SOL 24.

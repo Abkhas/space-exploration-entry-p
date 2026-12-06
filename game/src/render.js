@@ -534,8 +534,7 @@ function drawCover(ctx) {
   drawBottomBar(ctx, s);
 }
 
-function drawScan(ctx) {
-  const s = shotState(2);
+export function drawScan(ctx, s = shotState(2)) {
   drawMapScreen(ctx, s, { highlight: 'MIRROR', next: 'FLARE', shipDx: 56, shipDy: -14 });
   // Scan rings around MIRROR + the answer banner.
   const m = worldByName('MIRROR');
@@ -552,14 +551,13 @@ function drawScan(ctx) {
   text(ctx, 'SCAN 100% — LIGHT-LANE FOUND', 400, 94, 14, GOLD, 'left', true);
   text(ctx, 'Every leg now costs 5 less fuel.', 400, 116, 12, IVORY);
   text(ctx, 'The lane bends every leg toward PRISM.', 400, 136, 12, IVORY);
-  text(ctx, 'FUEL SCOOP READY +10 FUEL at DAWN', 400, 156, 12, DIM);
-  drawRouteTable(ctx, 918, 66, 326, true);
-  drawAlignment(ctx, 918, 398, 326, 2);
+  text(ctx, s.scoopLine || 'FUEL SCOOP READY +10 FUEL at DAWN', 400, 156, 12, DIM);
+  drawRouteTable(ctx, 918, 66, 326, s.lane ?? true);
+  drawAlignment(ctx, 918, 398, 326, s.vanes ?? 2);
   drawBottomBar(ctx, s);
 }
 
-function drawDive(ctx) {
-  const s = shotState(3);
+export function drawDive(ctx, s = shotState(3)) {
   // Full-bleed fog: dark slate, layered fog, the lamp beam cutting down.
   const g = ctx.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, '#0d1117');
@@ -672,20 +670,19 @@ function drawDive(ctx) {
   panel(ctx, 36, 96, 480, 84, 'FOG DIVE — MIST');
   text(ctx, 'LENS SHARD 2 RECOVERED — THE FOG LENS', 52, 132, 14, GOLD, 'left', true);
   text(ctx, 'THE LIGHT REMEMBERS THE WAY HOME · LENS 2/3', 52, 154, 12, IVORY);
-  text(ctx, 'LEG FLARE 19−5=14 — FUEL 47 → 33', 52, 172, 12, DIM);
+  text(ctx, s.diveLine || '', 52, 172, 12, DIM);
   drawTopBar(ctx, s);
   drawBottomBar(ctx, s);
 }
 
-function drawArrival(ctx) {
-  const s = shotState(4);
+export function drawArrival(ctx, s = shotState(4)) {
   drawMapScreen(ctx, s, { highlight: 'PRISM', next: 'PRISM', shipDx: 180, shipDy: 40 });
   panel(ctx, 380, 52, 420, 96, 'PRISM — ARRIVAL');
   text(ctx, 'PRISM OPENS ITS LIGHT', 400, 90, 16, GOLD, 'left', true);
   text(ctx, '18 LAMPS RELIT — THE STARS REMEMBER', 400, 114, 13, IVORY, 'left', true);
   text(ctx, 'LENS SHARD 3 at TWILIGHT · THE LENS IS WHOLE · LENS 3/3', 400, 134, 12, DIM);
-  drawRouteTable(ctx, 918, 66, 326, true);
-  drawAlignment(ctx, 918, 398, 326, 3);
+  drawRouteTable(ctx, 918, 66, 326, s.lane ?? true);
+  drawAlignment(ctx, 918, 398, 326, s.vanes ?? 3);
   // Arrival seal: clear floor above the bottom bar, not over CANDLE.
   text(ctx, 'PRESS R TO SAIL AGAIN', 640, 578, 12, GOLD, 'center', true);
   drawBottomBar(ctx, s);

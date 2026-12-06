@@ -58,7 +58,7 @@ export const SHOTS = {
   2: {
     sol: 19, fuel: 47, hull: 91, crew: 18, light: 64, lens: 1, lensMax: 3,
     sites: 30, sitesMax: 52, contracts: 8, contractsMax: 24, lamps: 9, lampsMax: 18,
-    ship: 'MIRROR', mode: 'scan', lane: true,
+    ship: 'MIRROR', mode: 'scan', lane: true, vanes: 2,
     log: [
       'SOL 19 09:05 — MIRROR scan complete: light-lane found, −5 FUEL/leg.',
       'SOL 19 09:31 — The lane bends every leg toward PRISM. FUEL 47.',
@@ -68,6 +68,7 @@ export const SHOTS = {
     sol: 20, fuel: 33, hull: 79, crew: 22, light: 58, lens: 2, lensMax: 3,
     sites: 32, sitesMax: 52, contracts: 8, contractsMax: 24, lamps: 12, lampsMax: 18,
     ship: 'MIST', mode: 'dive', lane: true, depth: 1200,
+    diveLine: 'LEG FLARE 19−5=14 — FUEL 47 → 33',
     log: [
       'SOL 20 11:48 — DIVE 1,200M. HULL 91 → 79 (−12 fog pressure).',
       'SOL 20 12:03 — LENS SHARD 2 RECOVERED. The fog lens remembers the way.',
@@ -77,7 +78,7 @@ export const SHOTS = {
   4: {
     sol: 21, fuel: 12, hull: 79, crew: 22, light: 58, lens: 3, lensMax: 3,
     sites: 36, sitesMax: 52, contracts: 9, contractsMax: 24, lamps: 18, lampsMax: 18,
-    ship: 'PRISM', mode: 'arrival', lane: true,
+    ship: 'PRISM', mode: 'arrival', lane: true, vanes: 3,
     log: [
       'SOL 21 07:15 — LENS SHARD 3 at TWILIGHT. The lens is whole.',
       'SOL 21 08:02 — PRISM RELIGHTS 6 LAMPS — LAMPS 12 → 18.',
